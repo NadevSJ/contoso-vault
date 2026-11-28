@@ -62,4 +62,5 @@ print("Decrypt message: "+ plaintext)
 #Proving the round trip with an assert
 
 assert plaintext == message
+print("Ciphertext:" + ciphertext)
 print("Plaintext: " + plaintext)
