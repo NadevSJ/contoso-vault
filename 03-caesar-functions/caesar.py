@@ -3,24 +3,18 @@ ALPHABET_SIZE: int = 26
 # Shift a single character within its own case and wrap around A-Z or a-z and leave non-letter characters as it is
 def shift_char(character: str, key: int) -> str:
     # Handle uppercase letters
-    if "A" <= character <= "Z":
-        shifted_upper: int = ord(character) + key
-        if shifted_upper > ord("Z"):
-            shifted_upper = shifted_upper - ALPHABET_SIZE  # shifted_upper value when passed Z's ASCII value -> wrap to start while deduct ALPHABET_SIZE from shifted_upper
-        if shifted_upper < ord("A"):
-            shifted_upper = shifted_upper + ALPHABET_SIZE  # shifted_upper value when lower than A's ASCII value -> add ALPHABET_SIZE to shifted_upper
-        result_upper: str = chr(shifted_upper)
-        return result_upper
+    if character.isupper():
+        position: int = ord(character) - ord("A")
+        shifted_position: int = (position + key) % ALPHABET_SIZE
+        shifted_character: str = chr(ord("A") + shifted_position)
+        return shifted_character
 
     # Handle lowercase letters
-    if "a" <= character <= "z":
-        shifted_lower: int = ord(character) + key
-        if shifted_lower > ord("z"):
-            shifted_lower = shifted_lower - ALPHABET_SIZE  # shifted_lower value when passed z's ASCII value -> wrap to start while deduct ALPHABET_SIZE from shifted_lower
-        if shifted_lower < ord("a"):
-            shifted_lower = shifted_lower + ALPHABET_SIZE  # shifted_lower value when lower than a's ASCII value -> add ALPHABET_SIZE to shifted_lower
-        result_lower: str = chr(shifted_lower)
-        return result_lower
+    if character.isalpha():
+        position: int = ord(character) - ord("a")
+        shifted_position: int = (position + key) % ALPHABET_SIZE
+        shifted_character: str = chr(ord("a") + shifted_position)
+        return shifted_character
 
     # Leave non-letter characters unchanged
     return character
